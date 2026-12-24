@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Телефонная книга</h1>
+<a href="{% url 'contact_add' %}">Добавить контакт</a>
+
+<form method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="Имя или телефон">
+    <button type="submit">Найти</button>
+</form>
+
+<ul>
+{% for contact in contacts %}
+    <li>
+        {{ contact.name }}, {{ contact.phone }} {{ contact.email }} {{ contact.note }}
+        <a href="{% url 'contact_edit' contact.id %}">Изменить</a>
+        <a href="{% url 'contact_delete' contact.id %}">Удалить</a>
+    </li>
+{% empty %}
+    <li>Контактов нет</li>
+{% endfor %}
+</ul>
+{% endblock %}
